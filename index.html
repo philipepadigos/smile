@@ -291,6 +291,25 @@
     font-weight: 300;
   }
 
+  /* ── Music Control Button ── */
+  #music-control {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    color: #F4C0D1;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+    z-index: 100;
+    user-select: none;
+  }
+  #music-control:hover {
+    opacity: 1;
+  }
+
   /* ── Responsive ── */
   @media (max-width: 480px) {
     .peony { width: 240px; height: 240px; }
@@ -299,21 +318,26 @@
     .petal.i { width: 26px; height: 54px; margin-left: -13px; margin-top: -54px; }
     .petal.f { width: 16px; height: 38px; margin-left: -8px;  margin-top: -38px; }
     .smile-text { font-size: 2.4rem; }
+    #music-control { bottom: 20px; right: 20px; font-size: 1rem; }
   }
 </style>
 </head>
 <body>
 
-<!-- Ambient glow -->
+<audio id="bg-music" loop>
+  <source src="song.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<div id="music-control">♪ Play Music</div>
+
 <div class="glow"></div>
 
-<!-- Floating particles -->
 <div class="particles" id="particles"></div>
 
 <div class="scene">
 
   <div class="peony">
-    <!-- Layer 1: Guard petals (16) -->
     <div class="petal g"></div>
     <div class="petal g"></div>
     <div class="petal g"></div>
@@ -331,7 +355,6 @@
     <div class="petal g"></div>
     <div class="petal g"></div>
 
-    <!-- Layer 2: Mid petals (12) -->
     <div class="petal m"></div>
     <div class="petal m"></div>
     <div class="petal m"></div>
@@ -345,7 +368,6 @@
     <div class="petal m"></div>
     <div class="petal m"></div>
 
-    <!-- Layer 3: Inner petals (10) -->
     <div class="petal i"></div>
     <div class="petal i"></div>
     <div class="petal i"></div>
@@ -357,7 +379,6 @@
     <div class="petal i"></div>
     <div class="petal i"></div>
 
-    <!-- Layer 4: Furled petals (8) -->
     <div class="petal f"></div>
     <div class="petal f"></div>
     <div class="petal f"></div>
@@ -367,25 +388,24 @@
     <div class="petal f"></div>
     <div class="petal f"></div>
 
-    <!-- Sepals (5) -->
     <div class="petal s"></div>
     <div class="petal s"></div>
     <div class="petal s"></div>
     <div class="petal s"></div>
     <div class="petal s"></div>
 
-    <!-- Stamen center -->
     <div class="center"></div>
   </div>
 
   <div class="text-wrap">
     <div class="smile-text">Smile Always</div>
-    <div class="smile-sub">flower for you  &nbsp;·&nbsp; Jyl!</div>
+    <div class="smile-sub">Flower for you &nbsp;·&nbsp; JYL!!</div>
   </div>
 
 </div>
 
 <script>
+  // ── Fallen Petals Logic ──
   const container = document.getElementById('particles');
   const colors = ['#D4849A','#A85870','#EDCDD8','#72243E','#F4C0D1'];
 
@@ -409,6 +429,22 @@
     `;
     container.appendChild(p);
   }
+
+  // ── Music Control Logic ──
+  const music = document.getElementById('bg-music');
+  const musicBtn = document.getElementById('music-control');
+  let isPlaying = false;
+
+  musicBtn.addEventListener('click', () => {
+    if (isPlaying) {
+      music.pause();
+      musicBtn.innerText = '♪ Play Music';
+    } else {
+      music.play();
+      musicBtn.innerText = '♪ Pause Music';
+    }
+    isPlaying = !isPlaying;
+  });
 </script>
 
 </body>
